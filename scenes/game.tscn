@@ -1,11 +1,13 @@
 [gd_scene format=4 uid="uid://1wsgc0h2ysx5"]
 
+[ext_resource type="Script" uid="uid://etena70c7grk" path="res://scripts/game_manager.gd" id="1_gee14"]
 [ext_resource type="PackedScene" uid="uid://pbmoqjvodepq" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="TileSet" uid="uid://cxuc6b53yt66t" path="res://tilesets/world_tile_set.tres" id="2_iywne"]
 [ext_resource type="PackedScene" uid="uid://da3arnja7nvk5" path="res://scenes/platform.tscn" id="2_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://bqpk47h2u8j1a" path="res://scenes/coin.tscn" id="4_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://dibf453kb0cwf" path="res://scenes/killzone.tscn" id="5_iywne"]
 [ext_resource type="PackedScene" uid="uid://btiwaw1ou41lw" path="res://scenes/slime.tscn" id="6_p57ef"]
+[ext_resource type="FontFile" uid="uid://d24vi1uap4rn1" path="res://assets/fonts/PixelOperator8.ttf" id="7_u5sy4"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_csqde"]
 
@@ -48,6 +50,10 @@ _data = {
 }
 
 [node name="Game" type="Node2D" unique_id=139243924]
+
+[node name="GameManager" type="Node" parent="." unique_id=755303214]
+unique_name_in_owner = true
+script = ExtResource("1_gee14")
 
 [node name="Player" parent="." unique_id=295523928 instance=ExtResource("1_uwrxv")]
 z_index = 5
@@ -119,3 +125,14 @@ autoplay = &"move"
 
 [node name="Enemy" parent="." unique_id=1296373813 instance=ExtResource("6_p57ef")]
 position = Vector2(487, 47)
+
+[node name="Labels" type="Node" parent="." unique_id=505139445]
+
+[node name="Label" type="Label" parent="Labels" unique_id=804358321]
+offset_left = -137.0
+offset_top = 46.0
+offset_right = -50.0
+offset_bottom = 69.0
+theme_override_fonts/font = ExtResource("7_u5sy4")
+theme_override_font_sizes/font_size = 8
+text = "Space to jump"
