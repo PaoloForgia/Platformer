@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://da3arnja7nvk5" path="res://scenes/platform.tscn" id="2_lnu2h"]
 [ext_resource type="Texture2D" uid="uid://bnnjesaw108b5" path="res://assets/sprites/world_tileset.png" id="2_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://bqpk47h2u8j1a" path="res://scenes/coin.tscn" id="4_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://dibf453kb0cwf" path="res://scenes/killzone.tscn" id="5_iywne"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
 texture = ExtResource("2_yqjtg")
@@ -209,6 +210,8 @@ _data = {
 &"move": SubResource("Animation_lbhrr")
 }
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_csqde"]
+
 [node name="Game" type="Node2D" unique_id=139243924]
 
 [node name="Player" parent="." unique_id=295523928 instance=ExtResource("1_uwrxv")]
@@ -217,6 +220,8 @@ z_index = 5
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1467948654]
 position = Vector2(0, -6)
 zoom = Vector2(4, 4)
+limit_bottom = 95
+limit_smoothed = true
 position_smoothing_enabled = true
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=123234067]
@@ -250,3 +255,9 @@ position = Vector2(72, -74)
 
 [node name="Coin3" parent="." unique_id=1432356282 instance=ExtResource("4_lbhrr")]
 position = Vector2(72, -74)
+
+[node name="Killzone" parent="." unique_id=1940814958 instance=ExtResource("5_iywne")]
+position = Vector2(30, 112)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=1048276994]
+shape = SubResource("WorldBoundaryShape2D_csqde")
