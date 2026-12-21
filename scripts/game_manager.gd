@@ -6,7 +6,7 @@ var score = 0
 
 func add_point() -> void:
 	score += 1
-	score_label.text = str(score)
+	score_label.text = str(score) 
 	
 func reset_points() -> void:
 	score = 0
