@@ -1,10 +1,12 @@
 extends Node
 
-@export var score = 0
+@onready var score_label: Label = %ScoreLabel
+
+var score = 0
 
 func add_point() -> void:
 	score += 1
-	print(score)
+	score_label.text = str(score)
 	
 func reset_points() -> void:
 	score = 0
