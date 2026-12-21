@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bejwkosdpt6rm" path="res://assets/sprites/slime_green.png" id="1_md0e3"]
 [ext_resource type="Script" uid="uid://bbyoqhyomkt1e" path="res://scripts/slime.gd" id="1_n6pvg"]
 [ext_resource type="PackedScene" uid="uid://dibf453kb0cwf" path="res://scenes/killzone.tscn" id="2_4ra3w"]
+[ext_resource type="AudioStream" uid="uid://dt1vxby8hoop7" path="res://assets/sounds/hurt.wav" id="4_pjw23"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5uy6h"]
 atlas = ExtResource("1_md0e3")
@@ -65,3 +66,9 @@ target_position = Vector2(7, 0)
 [node name="RayCastLeft" type="RayCast2D" parent="." unique_id=1181210994]
 position = Vector2(0, -6)
 target_position = Vector2(-7, 0)
+
+[node name="HitSound" type="AudioStreamPlayer2D" parent="." unique_id=1307822397]
+stream = ExtResource("4_pjw23")
+bus = &"SFX"
+
+[connection signal="body_entered" from="Killzone" to="." method="_on_killzone_body_entered"]
