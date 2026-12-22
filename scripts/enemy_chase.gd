@@ -7,14 +7,15 @@ var player: CharacterBody2D
 @export var ray_cast_right: RayCast2D
 @export var ray_cast_left: RayCast2D 
 @export var animated_sprite: AnimatedSprite2D
+@export var player_detected_sound: AudioStreamPlayer2D
 
 const SPEED = 40
 
 
 func Enter():
 	player = get_tree().get_root().get_node("Game/Player")
-	print("Enter Chase")
 	animated_sprite.play("chase")
+	player_detected_sound.play()
 	
 	
 func Physics_Update(delta: float) -> void:

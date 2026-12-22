@@ -29,7 +29,6 @@ func wander_left_and_right(delta: float) -> void:
 
 func Enter() -> void:
 	pass
-	print("Enter Idle")
 	animated_sprite.play("idle")
 	
 func Physics_Update(delta: float) -> void:

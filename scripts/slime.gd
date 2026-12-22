@@ -10,7 +10,7 @@ var current_state = SlimeState.Idle
 @onready var ray_cast_right: RayCast2D = $RayCastRight
 @onready var ray_cast_left: RayCast2D = $RayCastLeft
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
-@onready var hit_sound: AudioStreamPlayer2D = $HitSound
+@onready var hit_sound: AudioStreamPlayer2D = $Sounds/HitSound
 
 
 const SPEED = 60

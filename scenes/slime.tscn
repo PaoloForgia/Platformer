@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://cgbahr8gypuwe" path="res://scenes/state_machine.gd" id="6_fd6lc"]
 [ext_resource type="Script" uid="uid://b6gaxyj1pbdbq" path="res://scripts/enemy_idle.gd" id="7_gstla"]
 [ext_resource type="Script" uid="uid://cjx0wguiato7n" path="res://scripts/enemy_chase.gd" id="8_v5wyi"]
+[ext_resource type="AudioStream" uid="uid://bydtc8oowjomm" path="res://assets/sounds/power_up.wav" id="9_0l8pv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fd6lc"]
 atlas = ExtResource("2_2npkn")
@@ -92,7 +93,7 @@ position = Vector2(0, -12)
 sprite_frames = SubResource("SpriteFrames_md484")
 animation = &"chase"
 autoplay = "idle"
-frame_progress = 0.64123976
+frame_progress = 0.2636249
 
 [node name="Killzone" parent="." unique_id=1940814958 instance=ExtResource("2_4ra3w")]
 
@@ -107,10 +108,6 @@ target_position = Vector2(7, 0)
 [node name="RayCastLeft" type="RayCast2D" parent="." unique_id=1181210994]
 position = Vector2(0, -6)
 target_position = Vector2(-7, 0)
-
-[node name="HitSound" type="AudioStreamPlayer2D" parent="." unique_id=1307822397]
-stream = ExtResource("4_pjw23")
-bus = &"SFX"
 
 [node name="ChaseZone" type="Area2D" parent="." unique_id=897469480]
 collision_mask = 2
@@ -131,13 +128,24 @@ ray_cast_left = NodePath("../../RayCastLeft")
 animated_sprite = NodePath("../../AnimatedSprite2D")
 metadata/_custom_type_script = "uid://b6gaxyj1pbdbq"
 
-[node name="Chase" type="Node" parent="StateMachine" unique_id=799457692 node_paths=PackedStringArray("enemy", "ray_cast_right", "ray_cast_left", "animated_sprite")]
+[node name="Chase" type="Node" parent="StateMachine" unique_id=799457692 node_paths=PackedStringArray("enemy", "ray_cast_right", "ray_cast_left", "animated_sprite", "player_detected_sound")]
 script = ExtResource("8_v5wyi")
 enemy = NodePath("../..")
 ray_cast_right = NodePath("../../RayCastRight")
 ray_cast_left = NodePath("../../RayCastLeft")
 animated_sprite = NodePath("../../AnimatedSprite2D")
+player_detected_sound = NodePath("../../Sounds/PlayerDetectedSound")
 metadata/_custom_type_script = "uid://cjx0wguiato7n"
+
+[node name="Sounds" type="Node" parent="." unique_id=296754515]
+
+[node name="HitSound" type="AudioStreamPlayer2D" parent="Sounds" unique_id=1307822397]
+stream = ExtResource("4_pjw23")
+bus = &"SFX"
+
+[node name="PlayerDetectedSound" type="AudioStreamPlayer2D" parent="Sounds" unique_id=1758089706]
+stream = ExtResource("9_0l8pv")
+bus = &"SFX"
 
 [connection signal="body_entered" from="Killzone" to="." method="_on_killzone_body_entered"]
 [connection signal="body_entered" from="ChaseZone" to="StateMachine/Idle" method="_on_chase_zone_body_entered"]
