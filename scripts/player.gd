@@ -4,11 +4,14 @@ extends CharacterBody2D
 const SPEED = 130.0
 const JUMP_VELOCITY = -300.0
 
+@onready var animation_tree: AnimationTree = $AnimationTree
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var jump_sound: AudioStreamPlayer2D = $JumpSound
 
 
 func _physics_process(delta: float) -> void:
+	animation_tree.set("parameters/blend_position", velocity.normalized().x)
+	
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
