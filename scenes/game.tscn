@@ -439,9 +439,6 @@ position = Vector2(768, -56)
 [node name="Coin2" parent="Coins" unique_id=1376386599 instance=ExtResource("4_lbhrr")]
 position = Vector2(72, -74)
 
-[node name="Coin3" parent="Coins" unique_id=1432356282 instance=ExtResource("4_lbhrr")]
-position = Vector2(72, -74)
-
 [node name="Platforms" type="Node" parent="." unique_id=482777285]
 
 [node name="Platform" parent="Platforms" unique_id=1066814989 instance=ExtResource("2_lnu2h")]
