@@ -2,7 +2,7 @@ extends Node2D
 
 enum SlimeState {
 	Idle,
-	Chasing,
+	Chase,
 }
 
 var current_state = SlimeState.Idle

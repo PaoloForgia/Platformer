@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://dt1vxby8hoop7" path="res://assets/sounds/hurt.wav" id="4_pjw23"]
 [ext_resource type="Script" uid="uid://cgbahr8gypuwe" path="res://scenes/state_machine.gd" id="6_fd6lc"]
 [ext_resource type="Script" uid="uid://b6gaxyj1pbdbq" path="res://scripts/enemy_idle.gd" id="7_gstla"]
+[ext_resource type="Script" uid="uid://cjx0wguiato7n" path="res://scripts/enemy_chase.gd" id="8_v5wyi"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fd6lc"]
 atlas = ExtResource("2_2npkn")
@@ -57,7 +58,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"chase",
-"speed": 13.0
+"speed": 20.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -81,7 +82,7 @@ animations = [{
 size = Vector2(14, 12)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2npkn"]
-size = Vector2(40, 12)
+size = Vector2(100, 12)
 
 [node name="Slime" type="Node2D" unique_id=1296373813]
 script = ExtResource("1_n6pvg")
@@ -89,8 +90,9 @@ script = ExtResource("1_n6pvg")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=703439310]
 position = Vector2(0, -12)
 sprite_frames = SubResource("SpriteFrames_md484")
-animation = &"idle"
+animation = &"chase"
 autoplay = "idle"
+frame_progress = 0.64123976
 
 [node name="Killzone" parent="." unique_id=1940814958 instance=ExtResource("2_4ra3w")]
 
@@ -110,9 +112,10 @@ target_position = Vector2(-7, 0)
 stream = ExtResource("4_pjw23")
 bus = &"SFX"
 
-[node name="Area2D" type="Area2D" parent="." unique_id=897469480]
+[node name="ChaseZone" type="Area2D" parent="." unique_id=897469480]
+collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=481746604]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChaseZone" unique_id=481746604]
 position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_2npkn")
 
@@ -128,4 +131,14 @@ ray_cast_left = NodePath("../../RayCastLeft")
 animated_sprite = NodePath("../../AnimatedSprite2D")
 metadata/_custom_type_script = "uid://b6gaxyj1pbdbq"
 
+[node name="Chase" type="Node" parent="StateMachine" unique_id=799457692 node_paths=PackedStringArray("enemy", "ray_cast_right", "ray_cast_left", "animated_sprite")]
+script = ExtResource("8_v5wyi")
+enemy = NodePath("../..")
+ray_cast_right = NodePath("../../RayCastRight")
+ray_cast_left = NodePath("../../RayCastLeft")
+animated_sprite = NodePath("../../AnimatedSprite2D")
+metadata/_custom_type_script = "uid://cjx0wguiato7n"
+
 [connection signal="body_entered" from="Killzone" to="." method="_on_killzone_body_entered"]
+[connection signal="body_entered" from="ChaseZone" to="StateMachine/Idle" method="_on_chase_zone_body_entered"]
+[connection signal="body_exited" from="ChaseZone" to="StateMachine/Chase" method="_on_chase_zone_body_exited"]
