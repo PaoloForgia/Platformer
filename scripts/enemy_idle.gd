@@ -1,7 +1,7 @@
 extends State
 class_name SlimeIdle
 
-@export var slime: Node2D
+@export var enemy: Node2D
 @export var ray_cast_right: RayCast2D
 @export var ray_cast_left: RayCast2D 
 @export var animated_sprite: AnimatedSprite2D
@@ -17,11 +17,12 @@ func wander_left_and_right(delta: float) -> void:
 			direction = 1
 			animated_sprite.flip_h = false
 		
-		if (slime):
-			slime.position.x += direction * SPEED * delta
+		if (enemy):
+			enemy.position.x += direction * SPEED * delta
+
 
 func Enter() -> void:
 	pass
 	
-func Update(delta: float) -> void:
+func Physics_Update(delta: float) -> void:
 	wander_left_and_right(delta) 

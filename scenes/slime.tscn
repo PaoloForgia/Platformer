@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dibf453kb0cwf" path="res://scenes/killzone.tscn" id="2_4ra3w"]
 [ext_resource type="AudioStream" uid="uid://dt1vxby8hoop7" path="res://assets/sounds/hurt.wav" id="4_pjw23"]
 [ext_resource type="Script" uid="uid://cgbahr8gypuwe" path="res://scenes/state_machine.gd" id="6_fd6lc"]
-[ext_resource type="Script" uid="uid://b6gaxyj1pbdbq" path="res://scripts/slime_idle.gd" id="7_gstla"]
+[ext_resource type="Script" uid="uid://b6gaxyj1pbdbq" path="res://scripts/enemy_idle.gd" id="7_gstla"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fd6lc"]
 atlas = ExtResource("2_2npkn")
@@ -118,11 +118,11 @@ shape = SubResource("RectangleShape2D_2npkn")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1870726974 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("6_fd6lc")
-initial_state = NodePath("SlimeIdle")
+initial_state = NodePath("Idle")
 
-[node name="SlimeIdle" type="Node" parent="StateMachine" unique_id=1586465517 node_paths=PackedStringArray("slime", "ray_cast_right", "ray_cast_left", "animated_sprite")]
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1586465517 node_paths=PackedStringArray("enemy", "ray_cast_right", "ray_cast_left", "animated_sprite")]
 script = ExtResource("7_gstla")
-slime = NodePath("../..")
+enemy = NodePath("../..")
 ray_cast_right = NodePath("../../RayCastRight")
 ray_cast_left = NodePath("../../RayCastLeft")
 animated_sprite = NodePath("../../AnimatedSprite2D")
